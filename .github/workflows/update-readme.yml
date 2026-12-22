@@ -1,0 +1,77 @@
+name: Update README
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+      - '.github/workflows/update-readme.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-readme:
+    # Skip if this commit came from the bot itself to prevent loops
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Collect recent diff summary
+        id: diff
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            echo "FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} | tr '\n' ' ')" >> $GITHUB_OUTPUT
+          else
+            echo "FILES=$(git ls-files | tr '\n' ' ')" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Run Gemini CLI to update README.md
+        uses: google-github-actions/run-gemini-cli@main
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        with:
+          prompt: |
+            Read GEMINI.md and README.md.
+            Recently changed files: ${{ steps.diff.outputs.FILES }}
+            Inspect the relevant changes in the repo and update ONLY README.md to reflect current project status, implemented compiler phases, build/test commands, and links to docs/lang-spec-v0.1.md.
+            Do NOT edit any file other than README.md. Do NOT claim unimplemented features are complete.
+
+      - name: Keep only README.md changes
+        run: |
+          git restore --staged . 2>/dev/null || true
+          git checkout -- . ':!README.md'
+          git clean -fd -e README.md
+
+      - name: Open Pull Request if README.md changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet README.md; then
+            echo "No README.md changes needed."
+            exit 0
+          fi
+
+          BRANCH="docs/update-readme-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -b "$BRANCH"
+          git add README.md
+          git commit -m "docs: update README.md for recent progress"
+          git push origin "$BRANCH"
+
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "docs: update README.md" \
+            --body "Automated README update based on recent changes to \`main\`."
