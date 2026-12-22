@@ -37,15 +37,13 @@ jobs:
 
       - name: Run Gemini CLI to update README.md
         uses: google-github-actions/run-gemini-cli@main
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: |
             Read GEMINI.md and README.md.
             Recently changed files: ${{ steps.diff.outputs.FILES }}
             Inspect the relevant changes in the repo and update ONLY README.md to reflect current project status, implemented compiler phases, build/test commands, and links to docs/lang-spec-v0.1.md.
             Do NOT edit any file other than README.md. Do NOT claim unimplemented features are complete.
-
       - name: Keep only README.md changes
         run: |
           git restore --staged . 2>/dev/null || true
