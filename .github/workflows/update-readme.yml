@@ -37,6 +37,8 @@ jobs:
 
       - name: Run Gemini CLI to update README.md
         uses: google-github-actions/run-gemini-cli@main
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: |
