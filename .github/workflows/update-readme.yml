@@ -68,6 +68,7 @@ jobs:
           git checkout -b "$BRANCH"
           git add README.md
           git commit -m "docs: update README.md for recent progress"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git push origin "$BRANCH"
 
           gh pr create \
