@@ -1,0 +1,5 @@
+/mnt/d/VSCode Projects/Basic-Compiler/build/CMakeFiles/edit_cache.dir
+/mnt/d/VSCode Projects/Basic-Compiler/build/CMakeFiles/rebuild_cache.dir
+/mnt/d/VSCode Projects/Basic-Compiler/build/projects/01-calcAST/CMakeFiles/calc_ast.dir
+/mnt/d/VSCode Projects/Basic-Compiler/build/projects/01-calcAST/CMakeFiles/edit_cache.dir
+/mnt/d/VSCode Projects/Basic-Compiler/build/projects/01-calcAST/CMakeFiles/rebuild_cache.dir

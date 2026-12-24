@@ -1,0 +1,12 @@
+# ninja log v5
+94	200	1798074969910786600	projects/01-calcAST/calc_ast	41515504bbec611f
+18	88	1798074969784690900	projects/01-calcAST/CMakeFiles/calc_ast.dir/src/main.cpp.o	70e6a8740010e9b2
+13	167	1798076684766592000	build.ninja	c2d5b87fcc4b9c54
+20	615	1798076685473704500	projects/01-calcAST/CMakeFiles/calc_ast.dir/src/main.cpp.o	70e6a8740010e9b2
+685	844	1798076685732903600	projects/01-calcAST/calc_ast	41515504bbec611f
+19	517	1798076696540616800	projects/01-calcAST/CMakeFiles/calc_ast.dir/src/main.cpp.o	70e6a8740010e9b2
+521	671	1798076696709260600	projects/01-calcAST/calc_ast	41515504bbec611f
+19	514	1798076711175109900	projects/01-calcAST/CMakeFiles/calc_ast.dir/src/main.cpp.o	70e6a8740010e9b2
+525	691	1798076711376286900	projects/01-calcAST/calc_ast	41515504bbec611f
+20	566	1798078534074756900	projects/01-calcAST/CMakeFiles/calc_ast.dir/src/main.cpp.o	70e6a8740010e9b2
+574	760	1798078534272430800	projects/01-calcAST/calc_ast	41515504bbec611f
